@@ -1,3 +1,3 @@
-# Starship Tactics
+# Starship Admiral
 
-The playable test version, version 0.32.
+The playable test version, version 0.33.
