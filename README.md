@@ -1,3 +1,3 @@
 # Starship Tactics
 
-The playable test version, version 0.31.
+The playable test version, version 0.32.
