@@ -4,7 +4,7 @@
 <script>{
 const asked=new URLSearchParams(location.search).get('fresh');
 if(asked)history.replaceState(null,'',location.pathname);
-window.gameFiles='?v=0.59'+(asked?'-'+asked:'');
+window.gameFiles='?v=0.60'+(asked?'-'+asked:'');
 const load=window.fetch;
 window.fetch=(file,options)=>load(typeof file==='string'&&file.startsWith('index.')?file+gameFiles:file,options)}</script>
 
@@ -119,7 +119,7 @@ body {
 
 		<script>document.write('<script src="index.js'+gameFiles+'"><\/script>')</script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":9243528,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":9246116,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
