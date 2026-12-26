@@ -1,3 +1,3 @@
 # Starship Admiral
 
-The playable test version, version 0.55.
+The playable test version, version 0.56.
