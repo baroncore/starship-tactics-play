@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
+<script>{
+const asked=new URLSearchParams(location.search).get('fresh');
+if(asked)history.replaceState(null,'',location.pathname);
+window.gameFiles='?v=0.59'+(asked?'-'+asked:'');
+const load=window.fetch;
+window.fetch=(file,options)=>load(typeof file==='string'&&file.startsWith('index.')?file+gameFiles:file,options)}</script>
+
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Starship Admiral</title>
@@ -92,7 +99,7 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#05070f"><script>/* The engine would keep F11 from the browser. */addEventListener('keydown',e=>{if(e.code==='F11')e.stopImmediatePropagation()},true)</script>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#05070f"><script>/* The engine would keep these keys from the browser: full screen and reload. */addEventListener('keydown',e=>{if(e.code==='F11'||e.code==='F5'||e.code==='KeyR'&&(e.ctrlKey||e.metaKey))e.stopImmediatePropagation()},true)</script>
 	<link rel="manifest" href="app.webmanifest"><meta name="apple-mobile-web-app-title" content="Starship Admiral">
 	</head>
 	<body>
@@ -110,9 +117,9 @@ body {
 			<div id="status-notice"></div>
 		</div>
 
-		<script src="index.js"></script>
+		<script>document.write('<script src="index.js'+gameFiles+'"><\/script>')</script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":9239780,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":9243528,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
